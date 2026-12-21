@@ -65,7 +65,7 @@ def verify_receipt(receipt, public_key):
     except Exception:
         return False
 
-def rc_points(receipt, claimed_ids, daily_total=0.0):
+def mm_points(receipt, claimed_ids, daily_total=0.0):
     """0.5 point per hour, daily cap 2, once per booking ID."""
     if receipt["booking_id"] in claimed_ids:
         return 0.0
@@ -80,7 +80,7 @@ def check_in(receipt, student_id, checked_in):
     if key in checked_in:
         return 0.0, "already checked in"
     checked_in.add(key)
-    return rc_points(receipt, set()), "checked in"
+    return mm_points(receipt, set()), "checked in"
 
 
 # Code 128 element widths (bar, space, bar, space, bar, space; stop has

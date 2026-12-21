@@ -1,4 +1,4 @@
-from booking import VirtualBookingSystem, verify_receipt, rc_points, check_in, FACILITIES, code128c_values, barcode_svg
+from booking import VirtualBookingSystem, verify_receipt, mm_points, check_in, FACILITIES, code128c_values, barcode_svg
 def test_facilities(): assert len(FACILITIES)==20
 def test_book_verify():
     s=VirtualBookingSystem(); r=s.book("s123","Test","Badminton Court 1",2)
@@ -6,8 +6,8 @@ def test_book_verify():
 def test_tamper():
     s=VirtualBookingSystem(); r=s.book("s123","Test","Fitness Centre (Gym)",1); r["hours"]=9
     assert not verify_receipt(r,s.public_key)
-def test_points_cap(): assert rc_points({"booking_id":"1","hours":10},set())==2.0
-def test_duplicate(): assert rc_points({"booking_id":"1","hours":1},{"1"})==0.0
+def test_points_cap(): assert mm_points({"booking_id":"1","hours":10},set())==2.0
+def test_duplicate(): assert mm_points({"booking_id":"1","hours":1},{"1"})==0.0
 def test_checkin_once():
     s=VirtualBookingSystem(); r=s.book("s1","A","Indoor Swimming Pool",1); c=set()
     assert check_in(r,"s1",c)[0]==0.5; assert check_in(r,"s1",c)[0]==0.0

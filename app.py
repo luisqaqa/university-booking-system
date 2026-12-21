@@ -17,9 +17,10 @@ if "sys" not in st.session_state:
 
 st.title("🏟️ University 訂場系統")
 st.caption("模擬系統 Simulation — not the real University booking system")
+st.caption("MoveMate / sport-app: https://github.com/luisqaqa/sport-app")
 
 with st.form("book"):
-    user_id = st.text_input("User ID (SID)")
+    user_id = st.text_input("User ID")
     user_name = st.text_input("User Name")
     facility = st.selectbox("Facility Name", FACILITIES)
     hours = st.slider("Hours", 1, 4, 1)
@@ -58,4 +59,4 @@ if r:
     st.caption(f"Booker only: {r['user_name']} ({r['user_id']})")
     if st.button("Booker check-in"):
         pts, msg = check_in(r, r["user_id"], st.session_state.checked)
-        st.write(f"{msg} — RC Points: {pts}")
+        st.write(f"{msg} — MM Points: {pts}")

@@ -5,9 +5,14 @@ Simulated university sports facility booking system, modelled on University faci
 - 20 facilities: basketball, badminton, pickleball, gym, pool and more
 - Ed25519-signed booking receipts with barcode data
 - Individual teammate check-in before points are awarded
-- RC points: 0.5/hour, daily cap 2, duplicate receipts blocked
+- MM Points: 0.5/hour, daily cap 2, duplicate receipts blocked
 
-Part of the MoveMate ecosystem: https://github.com/luisqaqa/sport-app
+## Related project
+
+Part of the MoveMate ecosystem: this booking system creates the signed
+receipt, and [MoveMate / sport-app](https://github.com/luisqaqa/sport-app)
+([live demo](https://luisqaqa-sport-app-app-8k8g8m.streamlit.app/)) verifies
+check-in and awards MM Points.
 
 ## Live demo
 https://university-booking-system.streamlit.app/
