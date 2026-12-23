@@ -49,7 +49,8 @@ app clears receipts, check-ins, and MM Points.
 - **Facility:** one of the 20 names in `FACILITIES`
 
 Invalid input is rejected with an error message. Receipt fields are HTML-escaped
-before they are rendered.
+before they are rendered. Streamlit status and error messages are shown in
+Cantonese; `check_in()` still returns English status strings for compatibility.
 
 ## Tests
 
@@ -58,9 +59,10 @@ python -m pip install -r requirements-dev.txt
 pytest -q
 ```
 
-The suite currently contains 64 tests covering booking validation, conflict
+The suite currently contains 66 tests covering booking validation, conflict
 detection, receipt signatures, barcode/QR generation, MM Points, check-in
-rules, HTML escaping, and concurrent booking attempts.
+rules, Cantonese UI message mapping, HTML escaping, and concurrent booking
+attempts.
 
 ## Project structure
 
