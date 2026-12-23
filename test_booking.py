@@ -9,6 +9,7 @@ from booking import (
     barcode_svg,
     booking_error_message,
     check_in,
+    check_in_message,
     code128c_values,
     format_receipt_html,
     intervals_overlap,
@@ -329,5 +330,21 @@ def test_format_receipt_html_escapes_untrusted_fields():
 
 
 def test_booking_error_message_maps_known_failures():
-    assert "已被預訂" in booking_error_message(ValueError("facility conflict"))
-    assert booking_error_message(ValueError("something else")) == "訂場失敗，請檢查輸入"
+    assert booking_error_message(ValueError("facility conflict")) == "呢個時段個場已經俾人訂咗，請揀其他場地或時間"
+    assert booking_error_message(ValueError("something else")) == "訂場唔成功，請檢查返輸入資料"
+
+
+def test_check_in_message_maps_statuses_to_cantonese():
+    assert check_in_message("checked in") == "打卡成功 🎉"
+    assert "已經到上限" in check_in_message("checked in (daily cap reached)")
+    assert check_in_message("already checked in") == "呢張收據已經打過卡，唔可以重複"
+    assert check_in_message("only the booker can check in") == "只有訂場本人先可以打卡"
+    assert check_in_message("receipt already claimed") == "呢張收據已經計過分，唔可以重複"
+    assert check_in_message("something else") == "未能打卡，請再試一次"
+    assert check_in_message(None) == "未能打卡，請再試一次"
+
+
+def test_check_in_return_values_stay_english_for_compatibility():
+    system = VirtualBookingSystem()
+    receipt = _book(system, user_id="s9", user_name="Ann")
+    assert check_in(receipt, "s9", set())[1] == "checked in"

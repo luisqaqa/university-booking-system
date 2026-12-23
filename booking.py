@@ -414,16 +414,35 @@ def format_receipt_html(receipt: dict) -> str:
 
 
 BOOKING_ERROR_MESSAGES = {
-    "invalid user_id": "User ID 只可用英文字母、數字、底線或連字號（1–32 字）",
-    "invalid user_name": "姓名只可包含文字、空格、點、撇號或連字號",
-    "invalid facility": "請選擇有效場地",
-    "invalid hours": "時數必須為 1 至 4 小時",
-    "invalid fee": "費用無效",
-    "invalid start": "開始時間無效",
-    "facility conflict": "此時段場地已被預訂，請選擇其他場地",
+    "invalid user_id": "User ID 只可以用英文字母、數字、底線或者連字號（1–32 字）",
+    "invalid user_name": "姓名只可以包含文字、空格、點、撇號或者連字號",
+    "invalid facility": "請揀返有效嘅場地",
+    "invalid hours": "時數要揀 1 至 4 個鐘",
+    "invalid fee": "費用唔啱，請檢查返",
+    "invalid start": "開始時間唔啱，請檢查返",
+    "facility conflict": "呢個時段個場已經俾人訂咗，請揀其他場地或時間",
 }
 
 
 def booking_error_message(exc: Exception) -> str:
     text = str(exc)
-    return BOOKING_ERROR_MESSAGES.get(text, "訂場失敗，請檢查輸入")
+    return BOOKING_ERROR_MESSAGES.get(text, "訂場唔成功，請檢查返輸入資料")
+
+
+CHECK_IN_MESSAGES = {
+    "checked in": "打卡成功 🎉",
+    "checked in (daily cap reached)": "打卡成功 · 今日 MM Points 已經到上限，今次唔加分",
+    "already checked in": "呢張收據已經打過卡，唔可以重複",
+    "receipt already claimed": "呢張收據已經計過分，唔可以重複",
+    "only the booker can check in": "只有訂場本人先可以打卡",
+    "invalid receipt": "收據資料有問題，未能打卡",
+    "invalid student id": "User ID 唔啱，未能打卡",
+    "invalid check-in state": "打卡狀態有問題，請重新整理再試",
+}
+
+
+def check_in_message(msg: Any) -> str:
+    """Map check_in()'s English status to a Hong Kong Cantonese UI message."""
+    if not isinstance(msg, str):
+        return "未能打卡，請再試一次"
+    return CHECK_IN_MESSAGES.get(msg, "未能打卡，請再試一次")

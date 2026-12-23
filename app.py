@@ -8,6 +8,7 @@ from booking import (
     VirtualBookingSystem,
     booking_error_message,
     check_in,
+    check_in_message,
     format_receipt_html,
     receipt_codes,
     verify_receipt,
@@ -32,8 +33,8 @@ if "daily_points" not in st.session_state:
     st.session_state.daily_points = {}
 
 st.title("🏟️ University 訂場系統")
-st.caption("模擬系統 Simulation — not the real University booking system")
-st.caption("MoveMate / sport-app: https://github.com/luisqaqa/sport-app")
+st.caption("模擬系統 · 唔係真正嘅大學訂場系統")
+st.caption("MoveMate / sport-app：https://github.com/luisqaqa/sport-app")
 
 with st.form("book"):
     user_id = st.text_input("User ID")
@@ -44,7 +45,7 @@ with st.form("book"):
 
 if go:
     if not user_id.strip() or not user_name.strip():
-        st.error("請填 User ID 同姓名")
+        st.error("請入 User ID 同姓名")
     else:
         try:
             r = st.session_state.sys.book(
@@ -54,7 +55,7 @@ if go:
             st.error(booking_error_message(exc))
         else:
             st.session_state.receipt = r
-            st.success("訂場成功！")
+            st.success(f"訂場成功！已預約 {facility}（{hours} 小時）🎉")
 
 r = st.session_state.receipt
 if r:
@@ -62,7 +63,7 @@ if r:
     try:
         codes = receipt_codes(r)  # barcode + QR, same booking ID
     except ValueError:
-        st.error("收據條碼無效")
+        st.error("收據條碼有問題，暫時顯示唔到。")
         codes = None
     if codes:
         col1, col2 = st.columns(2)
@@ -73,12 +74,12 @@ if r:
             st.markdown(codes["qr_svg"], unsafe_allow_html=True)
             st.caption(f"QR: {codes['booking_id']}")
     ok = verify_receipt(r, st.session_state.sys.public_key)
-    st.write("✅ 簽名驗證通過" if ok else "❌ 簽名無效")
+    st.write("✅ 簽名核實通過" if ok else "❌ 簽名未能核實")
     st.subheader("Check-in 打卡攞分")
-    st.caption(f"Booker only: {r['user_name']} ({r['user_id']})")
+    st.caption(f"只限訂場本人打卡：{r['user_name']}（{r['user_id']}）")
     if st.button("Booker check-in"):
         if not ok:
-            st.write("簽名無效，未能打卡 — MM Points: 0.0")
+            st.write("簽名未能核實，未能打卡 · MM Points: 0.0")
         else:
             uid = str(r.get("user_id", "")).strip().lower()
             daily_key = (uid, date.today().isoformat())
@@ -92,4 +93,4 @@ if r:
             )
             if msg.startswith("checked in"):
                 st.session_state.daily_points[daily_key] = daily_total + pts
-            st.write(f"{msg} — MM Points: {pts}")
+            st.write(f"{check_in_message(msg)} · MM Points: {pts}")
